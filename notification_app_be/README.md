@@ -1,14 +1,20 @@
 # Notification Backend
 
-This backend forwards requests to the evaluation service and exposes two routes:
+A professional Node + TypeScript backend for the notification app.
 
-- `POST /register` — forwards registration data to `http://4.224.186.213/evaluation-service/register`
-- `GET /notifications` — fetches notifications from `http://4.224.186.213/evaluation-service/notifications`
+## Overview
+
+- `POST /register` — register a new user
+- `POST /auth` — authenticate existing users
+- `GET /notifications` — return notifications for the authenticated user
+- `POST /notifications` — add a new notification for the authenticated user
+- `POST /logs` — store application log events
 
 ## Run
 
-```bash
-cd QUESTION1
+```powershell
+cd "QUESTION1"
+npm install
 npm run start-be
 ```
 
@@ -17,20 +23,31 @@ npm run start-be
 Register a user:
 
 ```bash
-curl -X POST http://localhost:3000/register \
+curl -X POST http://localhost:3002/register \
   -H "Content-Type: application/json" \
-  -d '{"email":"ramkrishna@abc.edu","name":"Ram Krishna","mobileNo":"9999999999","githubUsername":"github","rollNo":"aa1bb","accessCode":"xgAsNC"}'
+  -d '{"name":"Ram Krishna","email":"ramkrishna@abc.edu","mobileNo":"9999999999","githubUsername":"github","rollNo":"aa1bb","accessCode":"xgAsNC"}'
+```
+
+Authenticate:
+
+```bash
+curl -X POST http://localhost:3002/auth \
+  -H "Content-Type: application/json" \
+  -d '{"githubUsername":"github","accessCode":"xgAsNC"}'
 ```
 
 Fetch notifications:
 
 ```bash
-curl http://localhost:3000/notifications
+curl http://localhost:3002/notifications \
+  -H "Authorization: Bearer YOUR_TOKEN"
 ```
 
-If the protected notifications route requires authorization, include the header in the request and this backend will forward it:
+Post a log event:
 
 ```bash
-curl http://localhost:3000/notifications \
-  -H "Authorization: Bearer YOUR_TOKEN"
+curl -X POST http://localhost:3002/logs \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -d '{"stack":"Error stack trace","level":"error","package":"notification-app","message":"An error occurred."}'
 ```

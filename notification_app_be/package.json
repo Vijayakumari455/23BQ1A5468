@@ -1,0 +1,12 @@
+{
+  "name": "notification-app-be",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "ts-node server.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

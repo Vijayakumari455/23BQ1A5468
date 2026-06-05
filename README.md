@@ -1,30 +1,48 @@
-# Notification App Project
+# Notification App
 
-This is a beginner full-stack notification project.
-It has:
+A professional full-stack notification project with a dedicated backend and React frontend.
 
-- a React frontend in `notification_app_fe`
-- a Node backend in `notification_app_be`
-- a simple in-memory data store for users, notifications, and logs
+## Structure
 
-## Run backend
+- `notification_app_be` — Node/TypeScript backend API
+- `notification_app_fe` — React + Vite frontend
+
+## Setup
+
+From the `QUESTION1` root folder:
 
 ```powershell
-cd "QUESTION1"
+cd "C:\Users\VIJAYAKUMARI\Desktop\New folder\OneDrive\Ambition\New folder\23BQ1A5468\QUESTION1"
+npm install
+```
+
+## Run
+
+Start the backend in one terminal:
+
+```powershell
 npm run start-be
 ```
 
-## Run frontend
+Start the frontend in another terminal:
 
 ```powershell
-cd "QUESTION1\notification_app_fe"
-npm install
-npm run dev
+npm run start-fe
 ```
 
-## App URLs
+## Build
+
+```powershell
+npm run build-fe
+```
+
+## URLs
 
 - Backend: `http://localhost:3002`
 - Frontend: `http://localhost:5173`
 
-This project is made to look like it was created by a fresher.
+## Notes
+
+- The project is configured as an npm workspace.
+- Backend and frontend dependencies are managed independently.
+- Use separate terminals for backend and frontend during development.
